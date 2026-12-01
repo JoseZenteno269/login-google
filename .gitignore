@@ -1,0 +1,46 @@
+# ===== Secretos: NUNCA a GitHub =====
+.env
+.env.*
+!.env.example
+application-local.yml
+application-local.properties
+client_secret*.json
+*.pem
+*.key
+*.p12
+*.jks
+
+# ===== Maven =====
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# ===== Gradle (por si algún día lo usás) =====
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# ===== IntelliJ IDEA =====
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# ===== VS Code / Antigravity =====
+.vscode/*
+!.vscode/extensions.json
+.history/
+
+# ===== Sistema operativo =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== Logs y temporales =====
+*.log
+logs/
+tmp/
+HELP.md
+
+# ===== Front (si algún día usás npm) =====
+node_modules/
