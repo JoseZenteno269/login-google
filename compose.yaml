@@ -1,0 +1,20 @@
+# Para temas con Doker, por el momento solo tenerlo como guia, NO USAR por ahora
+
+#services:
+#  postgres:
+#    image: postgres:17
+#    environment:
+#      POSTGRES_DB: login_google
+#      POSTGRES_USER: ${DB_USERNAME}
+#      POSTGRES_PASSWORD: ${DB_PASSWORD}
+#    ports:
+#      - "5432:5432"
+#    volumes:
+#      - pgdata:/var/lib/postgresql/data
+#  mailpit: # servidor de mail falso: web en http://localhost:8025, SMTP en 1025
+#    image: axllent/mailpit
+#    ports:
+#      - "8025:8025"
+#      - "1025:1025"
+#volumes:
+#  pgdata:

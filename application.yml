@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: login-google
+  config:
+    import: optional:file :. env[.properties]
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            scope: openid, email, profile
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    # Gmail: agrega properties.mail.smtp.auth=true y properties.mail. smtp.starttls.enable=true
+  thymeleaf:
+    cache: false
+    prefix: file:src/main/resources/templates/
+  web:
+    resources:
+      static-locations: file:src/main/resources/static/
+server:
+  port: 8080
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        http-only: true
+        secure: false # true en produccion (HTTPS)
+        same-site: lax # NO strict: rompe la vuelta desde Google
+app:
+  admin-emails: ${ADMIN_EMAILS:}
+  totp-encryption-key: ${TOTP_ENCRYPTION_KEY}
+  mail-from: no-reply@login-practica.local
+  google-client-id: ${GOOGLE_CLIENT_ID}
+
+
+
+
